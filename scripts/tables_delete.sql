@@ -1,0 +1,47 @@
+BEGIN;
+
+DROP TABLE IF EXISTS "Categories";
+
+COMMIT;
+
+BEGIN;
+
+DROP TABLE IF EXISTS "Customers";
+
+COMMIT;
+
+BEGIN;
+
+DROP TABLE IF EXISTS "Employees";
+
+COMMIT;
+
+BEGIN;
+
+DROP TABLE IF EXISTS "Orders";
+
+COMMIT;
+
+BEGIN;
+
+DROP TABLE IF EXISTS "OrderDetails";
+
+COMMIT;
+
+BEGIN;
+
+DROP TABLE IF EXISTS "Products";
+
+COMMIT;
+
+BEGIN;
+
+DROP TABLE IF EXISTS "Shippers";
+
+COMMIT;
+
+BEGIN;
+
+DROP TABLE IF EXISTS "Suppliers";
+
+COMMIT;
