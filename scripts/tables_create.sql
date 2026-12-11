@@ -1,21 +1,20 @@
 -- Create databases
+-- Note: CREATE DATABASE cannot run inside a transaction block in PostgreSQL.
 --
 
 BEGIN;
-CREATE DATABASE "sql-database-01" TEMPLATE template0;
+CREATE DATABASE "sql-database-01" TEMPLATE template0 ENCODING 'UTF8';
 COMMIT;
 
 BEGIN;
-CREATE DATABASE "sql-database-02" TEMPLATE template0;
+CREATE DATABASE "sql-database-02" TEMPLATE template0 ENCODING 'UTF8';
 COMMIT;
+
 
 -- Select Database: "w3schools"
+-- Connect to your target database before running the table statements below
+-- (for example: \c "sql-database-01")
 --
-
-BEGIN;
-USE "sql-database-01";
-COMMIT;
-
 
 -- Create tables
 --
@@ -23,84 +22,84 @@ COMMIT;
 -- Table structure for table "Categories"
 --
 
-CREATE TABLE "Categories" (
-  "CategoryID" int(11) NOT NULL,
+CREATE TABLE IF NOT EXISTS "Categories" (
+  "CategoryID" integer NOT NULL,
   "CategoryName" varchar(255) DEFAULT NULL,
   "Description" varchar(255) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+);
 
 -- Table structure for table "Customers"
 --
 
-CREATE TABLE "Customers" (
-  "CustomerID" int(11) NOT NULL,
+CREATE TABLE IF NOT EXISTS "Customers" (
+  "CustomerID" integer NOT NULL,
   "CustomerName" varchar(255) DEFAULT NULL,
   "ContactName" varchar(255) DEFAULT NULL,
   "Address" varchar(255) DEFAULT NULL,
   "City" varchar(255) DEFAULT NULL,
   "PostalCode" varchar(255) DEFAULT NULL,
   "Country" varchar(255) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+);
 
 -- Table structure for table "Employees"
 --
 
-CREATE TABLE "Employees" (
-  "EmployeeID" int(11) NOT NULL,
+CREATE TABLE IF NOT EXISTS "Employees" (
+  "EmployeeID" integer NOT NULL,
   "LastName" varchar(255) DEFAULT NULL,
   "FirstName" varchar(255) DEFAULT NULL,
   "BirthDate" date DEFAULT NULL,
   "Photo" varchar(255) DEFAULT NULL,
   "Notes" text
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+);
 
 -- Table structure for table "Orders"
 --
 
-CREATE TABLE "Orders" (
-  "OrderID" int(11) NOT NULL,
-  "CustomerID" int(11) DEFAULT NULL,
-  "EmployeeID" int(11) DEFAULT NULL,
+CREATE TABLE IF NOT EXISTS "Orders" (
+  "OrderID" integer NOT NULL,
+  "CustomerID" integer DEFAULT NULL,
+  "EmployeeID" integer DEFAULT NULL,
   "OrderDate" date DEFAULT NULL,
-  "ShipperID" int(11) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+  "ShipperID" integer DEFAULT NULL
+);
 
 -- Table structure for table "OrderDetails"
 --
 
-CREATE TABLE "OrderDetails" (
-  "OrderDetailID" int(11) NOT NULL,
-  "OrderID" int(11) DEFAULT NULL,
-  "ProductID" int(11) DEFAULT NULL,
-  "Quantity" int(11) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+CREATE TABLE IF NOT EXISTS "OrderDetails" (
+  "OrderDetailID" integer NOT NULL,
+  "OrderID" integer DEFAULT NULL,
+  "ProductID" integer DEFAULT NULL,
+  "Quantity" integer DEFAULT NULL
+);
 
 -- Table structure for table "Products"
 --
 
-CREATE TABLE "Products" (
-  "ProductID" int(11) NOT NULL,
+CREATE TABLE IF NOT EXISTS "Products" (
+  "ProductID" integer NOT NULL,
   "ProductName" varchar(255) DEFAULT NULL,
-  "SupplierID" int(11) DEFAULT NULL,
-  "CategoryID" int(11) DEFAULT NULL,
+  "SupplierID" integer DEFAULT NULL,
+  "CategoryID" integer DEFAULT NULL,
   "Unit" varchar(255) DEFAULT NULL,
-  "Price" double DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+  "Price" double precision DEFAULT NULL
+);
 
 -- Table structure for table "Shippers"
 --
 
-CREATE TABLE "Shippers" (
-  "ShipperID" int(11) NOT NULL,
+CREATE TABLE IF NOT EXISTS "Shippers" (
+  "ShipperID" integer NOT NULL,
   "ShipperName" varchar(255) DEFAULT NULL,
   "Phone" varchar(255) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+);
 
 -- Table structure for table "Suppliers"
 --
 
-CREATE TABLE "Suppliers" (
-  "SupplierID" int(11) NOT NULL,
+CREATE TABLE IF NOT EXISTS "Suppliers" (
+  "SupplierID" integer NOT NULL,
   "SupplierName" varchar(255) DEFAULT NULL,
   "ContactName" varchar(255) DEFAULT NULL,
   "Address" varchar(255) DEFAULT NULL,
@@ -108,11 +107,12 @@ CREATE TABLE "Suppliers" (
   "PostalCode" varchar(255) DEFAULT NULL,
   "Country" varchar(255) DEFAULT NULL,
   "Phone" varchar(255) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+);
 
 
 -- Indexes for tables
 --
+BEGIN;
 
 -- Indexes for table "Categories"
 --
@@ -136,26 +136,29 @@ ALTER TABLE "Employees"
 --
 
 ALTER TABLE "Orders"
-  ADD PRIMARY KEY ("OrderID"),
-  ADD KEY "CustomerID" ("CustomerID"),
-  ADD KEY "EmployeeID" ("EmployeeID"),
-  ADD KEY "ShipperID" ("ShipperID");
+  ADD PRIMARY KEY ("OrderID");
+
+CREATE INDEX "idx_Orders_CustomerID" ON "Orders" ("CustomerID");
+CREATE INDEX "idx_Orders_EmployeeID" ON "Orders" ("EmployeeID");
+CREATE INDEX "idx_Orders_ShipperID" ON "Orders" ("ShipperID");
 
 -- Indexes for table "OrderDetails"
 --
 
 ALTER TABLE "OrderDetails"
-  ADD PRIMARY KEY ("OrderDetailID"),
-  ADD KEY "OrderID" ("OrderID"),
-  ADD KEY "ProductID" ("ProductID");
+  ADD PRIMARY KEY ("OrderDetailID");
+
+CREATE INDEX "idx_OrderDetails_OrderID" ON "OrderDetails" ("OrderID");
+CREATE INDEX "idx_OrderDetails_ProductID" ON "OrderDetails" ("ProductID");
 
 -- Indexes for table "Products"
 --
 
 ALTER TABLE "Products"
-  ADD PRIMARY KEY ("ProductID"),
-  ADD KEY "CategoryID" ("CategoryID"),
-  ADD KEY "SupplierID" ("SupplierID");
+  ADD PRIMARY KEY ("ProductID");
+
+CREATE INDEX "idx_Products_CategoryID" ON "Products" ("CategoryID");
+CREATE INDEX "idx_Products_SupplierID" ON "Products" ("SupplierID");
 
 -- Indexes for table "Shippers"
 --
@@ -171,55 +174,56 @@ ALTER TABLE "Suppliers"
 
 
 -- AUTO_INCREMENT for tables
+-- (Use: GENERATED BY DEFAULT AS IDENTITY)
 --
 
 -- AUTO_INCREMENT for table "Categories"
 --
 
 ALTER TABLE "Categories"
-  MODIFY "CategoryID" int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  ALTER COLUMN "CategoryID" ADD GENERATED BY DEFAULT AS IDENTITY (START WITH 9);
 
 -- AUTO_INCREMENT for table "Customers"
 --
 
 ALTER TABLE "Customers"
-  MODIFY "CustomerID" int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=92;
+  ALTER COLUMN "CustomerID" ADD GENERATED BY DEFAULT AS IDENTITY (START WITH 92);
 
 -- AUTO_INCREMENT for table "Employees"
 --
 
 ALTER TABLE "Employees"
-  MODIFY "EmployeeID" int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  ALTER COLUMN "EmployeeID" ADD GENERATED BY DEFAULT AS IDENTITY (START WITH 11);
 
 -- AUTO_INCREMENT for table "Orders"
 --
 
 ALTER TABLE "Orders"
-  MODIFY "OrderID" int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10444;
+  ALTER COLUMN "OrderID" ADD GENERATED BY DEFAULT AS IDENTITY (START WITH 10444);
 
 -- AUTO_INCREMENT for table "OrderDetails"
 --
 
 ALTER TABLE "OrderDetails"
-  MODIFY "OrderDetailID" int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=519;
+  ALTER COLUMN "OrderDetailID" ADD GENERATED BY DEFAULT AS IDENTITY (START WITH 519);
 
 -- AUTO_INCREMENT for table "Products"
 --
 
 ALTER TABLE "Products"
-  MODIFY "ProductID" int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=78;
+  ALTER COLUMN "ProductID" ADD GENERATED BY DEFAULT AS IDENTITY (START WITH 78);
 
 -- AUTO_INCREMENT for table "Shippers"
 --
 
 ALTER TABLE "Shippers"
-  MODIFY "ShipperID" int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  ALTER COLUMN "ShipperID" ADD GENERATED BY DEFAULT AS IDENTITY (START WITH 4);
 
 -- AUTO_INCREMENT for table "Suppliers"
 --
 
 ALTER TABLE "Suppliers"
-  MODIFY "SupplierID" int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
+  ALTER COLUMN "SupplierID" ADD GENERATED BY DEFAULT AS IDENTITY (START WITH 30);
 
 
 -- Constraints for tables
@@ -246,4 +250,5 @@ ALTER TABLE "OrderDetails"
 ALTER TABLE "Products"
   ADD CONSTRAINT "products_ibfk_1" FOREIGN KEY ("CategoryID") REFERENCES "Categories" ("CategoryID"),
   ADD CONSTRAINT "products_ibfk_2" FOREIGN KEY ("SupplierID") REFERENCES "Suppliers" ("SupplierID");
+
 COMMIT;
