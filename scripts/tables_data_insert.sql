@@ -1,10 +1,7 @@
 -- Select Database: "w3schools"
+-- Connect to your target database before running the table statements below
+-- (for example: \c "sql-database-01")
 --
-
-BEGIN;
-USE "sql-database-01";
-COMMIT;
-
 
 -- Dumping data for table "Categories"
 --
@@ -36,33 +33,6 @@ INSERT INTO "Employees" ("EmployeeID", "LastName", "FirstName", "BirthDate", "Ph
 (3, 'Clark', 'Charlie', '1967-01-30', 'EmpID3.pic', 'Good boy.'),
 (4, 'Donovan', 'David', '1971-09-27', 'EmpID4.pic', 'Leader type.');
 
--- Dumping data for table "Orders"
---
-
-INSERT INTO "Orders" ("OrderID", "CustomerID", "EmployeeID", "OrderDate", "ShipperID") VALUES
---(10248, 90, 5, '1996-07-04', 3),
---(10249, 81, 6, '1996-07-05', 1),
---(10250, 34, 4, '1996-07-08', 2),
---(10251, 84, 3, '1996-07-08', 1);
-
--- Dumping data for table "OrderDetails"
---
-
-INSERT INTO "OrderDetails" ("OrderDetailID", "OrderID", "ProductID", "Quantity") VALUES
---(1, 10248, 11, 12),
---(2, 10248, 42, 10),
---(3, 10248, 72, 5),
---(4, 10249, 14, 9);
-
--- Dumping data for table "Products"
---
-
-INSERT INTO "Products" ("ProductID", "ProductName", "SupplierID", "CategoryID", "Unit", "Price") VALUES
---(1, 'Chais', 1, 1, '10 boxes x 20 bags', 18),
---(2, 'Chang', 1, 1, '24 - 12 oz bottles', 19),
---(3, 'Aniseed Syrup', 1, 2, '12 - 550 ml bottles', 10),
---(4, 'Cajun Seasoning', 2, 2, '48 - 6 oz jars', 22);
-
 -- Dumping data for table "Shippers"
 --
 
@@ -79,3 +49,36 @@ INSERT INTO "Suppliers" ("SupplierID", "SupplierName", "ContactName", "Address",
 (2, 'New Delights', 'Barry Barks', 'Hét vezér u. 1-9', 'Szolnok', '5000', 'HU', '(30) 555-4288'),
 (3, 'Granny Homestead', 'Cooper Cole', 'Sánc u. 1-7', 'Szigetvár', '7900', 'HU', '(20) 555-3753'),
 (4, 'Cheeky Traders', 'Danny Dunn', 'Ungvár u. 22', 'Sárvár', '9600', 'HU', '(1) 3555-5033');
+
+-- Dumping data for table "Orders"
+--
+
+INSERT INTO "Orders" ("OrderID", "CustomerID", "EmployeeID", "OrderDate", "ShipperID") VALUES
+(10248, 1, 1, '1996-07-04', 3),
+(10249, 1, 2, '1996-07-05', 1),
+(10250, 2, 1, '1996-07-08', 2),
+(10251, 3, 3, '1996-07-08', 1),
+(10252, 4, 3, '1996-07-10', 1);
+
+-- Dumping data for table "Products"
+--
+
+INSERT INTO "Products" ("ProductID", "ProductName", "SupplierID", "CategoryID", "Unit", "Price") VALUES
+(1, 'Tofu', 1, 7, '40 - 100 g packages', 18),
+(2, 'Coffee', 1, 1, '16 - 500 g tins', 19),
+(3, 'Sweet Syrup', 2, 2, '12 - 550 ml bottles', 10),
+(4, 'Dark Chocolate', 3, 3, '10 packages', 22),
+(5, 'Tea Biscuits', 4, 3, '10 boxes x 12 pieces', 16);
+
+-- Dumping data for table "OrderDetails"
+--
+
+INSERT INTO "OrderDetails" ("OrderDetailID", "OrderID", "ProductID", "Quantity") VALUES
+(1, 10248, 1, 12),
+(2, 10248, 2, 10),
+(3, 10248, 3, 5),
+(4, 10249, 2, 9),
+(5, 10250, 1, 11),
+(6, 10250, 4, 14),
+(7, 10250, 5, 4),
+(8, 10251, 1, 7);
