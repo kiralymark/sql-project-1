@@ -1,37 +1,45 @@
 -- Query Group 01
 --
 
--- Show the total cost for each order
+-- 01 Show the total cost for each order
 SELECT d."OrderID", SUM(p."Price" * d."Quantity") AS "total cost" 
 FROM "OrderDetails" d
 JOIN "Products" p ON d."ProductID" = p."ProductID"
 GROUP BY d."OrderID";
 
--- Show the customer name for the orders
+-- 02 Show the customer name for the orders
+SELECT o."OrderID", c."CustomerName"
+FROM "Orders" o
+JOIN "Customers" c ON o."CustomerID" = c."CustomerID"
+
+-- 03 Show the total amount spent by each customer
+SELECT c."CustomerName", SUM(d."Quantity" * p."Price") AS "total amount spent" 
+FROM "Orders" o 
+JOIN "OrderDetails" d ON o."OrderID" = d."OrderID" 
+JOIN "Customers" c ON o."CustomerID" = c."CustomerID" 
+JOIN "Products" p ON d."ProductID" = p."ProductID" 
+GROUP BY c."CustomerID" 
+ORDER BY "total amount spent" DESC 
+
+-- 04 Show how many customers per country
 
 
--- Show the total amount spent by each customer
+-- 05 Show the total sales by country
 
 
--- Show how many customers per country
+-- 06 Show the total sales by employee
 
 
--- Show the total sales by country
+-- 07 Show how many products were sold for each product
 
 
--- Show the total sales by employee
+-- 08 Show the total sales by product
 
 
--- Show how many products were sold for each product
+-- 09 Show how many products were sold for each category
 
 
--- Show the total sales by product
-
-
--- Show how many products were sold for each category
-
-
--- Show the total sales by category
+-- 10 Show the total sales by category
 
 
 -- Query Group 02
