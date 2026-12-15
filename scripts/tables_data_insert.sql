@@ -22,7 +22,13 @@ INSERT INTO "Customers" ("CustomerID", "CustomerName", "ContactName", "Address",
 (1, 'Acer', 'Adam Ace', 'József u. 9', 'Budapest', '1084', 'Hungary'),
 (2, 'The big B', 'Bob Baker', 'Bottyán János u. 8', 'Miskolc', '3529', 'Hungary'),
 (3, 'CC', 'Cecile Moreno', 'Kassai út 60-52', 'Szikszó', '3800', 'Hungary'),
-(4, 'Donny Boi', 'Dennis Doyle', 'Bajcsy-Zsilinszky u. 153-143', 'Siófok', '8600', 'Hungary');
+(4, 'Donny Boi', 'Dennis Doyle', 'Bajcsy-Zsilinszky u. 153-143', 'Siófok', '8600', 'Hungary'),
+(5, 'Eel', 'Elliot Egan', 'Eichbuschallee 41', 'Berlin', '12437', 'Germany'),
+(6, 'FiFi', 'Finn Fisher', 'Elfenweg 31-3', 'Hannover', '30179', 'Germany'),
+(7, 'GG', 'Garry Garcia', '380 Old Kent Rd', 'London', 'SE1 5AA', 'UK'),
+(8, 'Harry', 'Harry Holmes', '7 Carpenters Rd', 'Birmingham', 'B19 2BA', 'UK'),
+(9, 'Irwin', 'Irwin Isaac', '251 Great Western St', 'Manchester', 'M14 4LQ', 'UK'),
+(10, 'Money Bag', 'James Jenkins', '11 E 39th St', 'New York', 'NY 10016', 'USA');
 
 -- Dumping data for table "Employees"
 --
