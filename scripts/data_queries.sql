@@ -22,7 +22,10 @@ GROUP BY c."CustomerID"
 ORDER BY "total amount spent" DESC 
 
 -- 04 Show how many customers per country
-
+SELECT "Country", COUNT("Country") AS "customer count"
+FROM "Customers"
+GROUP BY "Country"
+ORDER BY "customer count" DESC
 
 -- 05 Show the total sales by country
 
