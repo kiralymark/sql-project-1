@@ -37,10 +37,21 @@ GROUP BY c."Country"
 ORDER BY "total sales" DESC          
 
 -- 06 Show the total sales by employee
-
+SELECT e."FirstName", e."LastName", SUM(d."Quantity" * p."Price") AS "total sales"         
+FROM "Orders" o           
+JOIN "OrderDetails" d ON o."OrderID" = d."OrderID" 
+JOIN "Employees" e ON o."EmployeeID" = e."EmployeeID"  
+JOIN "Products" p ON d."ProductID" = p."ProductID" 
+GROUP BY e."EmployeeID"         
+ORDER BY "total sales" ASC    
 
 -- 07 Show how many products were sold for each product
-
+SELECT p."ProductName", SUM(d."Quantity") AS "number sold"      
+FROM "Orders" o          
+JOIN "OrderDetails" d ON o."OrderID" = d."OrderID"      
+JOIN "Products" p ON d."ProductID" = p."ProductID"    
+GROUP BY p."ProductID"          
+ORDER BY "number sold" DESC         
 
 -- 08 Show the total sales by product
 
