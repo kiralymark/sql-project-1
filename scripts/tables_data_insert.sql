@@ -120,5 +120,5 @@ INSERT INTO "OrderDetails" ("OrderDetailID", "OrderID", "ProductID", "Quantity")
 (22, 10265, 4, 4),
 (23, 10266, 5, 6),
 (24, 10267, 2, 5),
-(25, 10268, 1, 8);
+(25, 10268, 1, 8),
 (26, 10268, 2, 5);
