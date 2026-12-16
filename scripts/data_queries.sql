@@ -28,7 +28,13 @@ GROUP BY "Country"
 ORDER BY "customer count" DESC
 
 -- 05 Show the total sales by country
-
+SELECT c."Country", SUM(d."Quantity" * p."Price") AS "total sales"    
+FROM "Orders" o       
+JOIN "OrderDetails" d ON o."OrderID" = d."OrderID"        
+JOIN "Customers" c ON o."CustomerID" = c."CustomerID" 
+JOIN "Products" p ON d."ProductID" = p."ProductID"  
+GROUP BY c."Country"       
+ORDER BY "total sales" DESC          
 
 -- 06 Show the total sales by employee
 
