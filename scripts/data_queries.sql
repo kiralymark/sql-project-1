@@ -77,7 +77,7 @@ JOIN "OrderDetails" d ON o."OrderID" = d."OrderID"
 JOIN "Products" p ON d."ProductID" = p."ProductID"          
 JOIN "Categories" c ON p."CategoryID" = c."CategoryID"          
 GROUP BY c."CategoryID"           
-ORDER BY "total sales" DESC         
+ORDER BY "total sales" DESC;         
 
 -- Query Group 02
 --
