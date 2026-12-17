@@ -71,9 +71,21 @@ GROUP BY c."CategoryID"
 ORDER BY "number of products sold" DESC;           
 
 -- 10 Show the total sales by category
-
+SELECT c."CategoryName", SUM(d."Quantity" * p."Price") AS "total sales"           
+FROM "Orders" o            
+JOIN "OrderDetails" d ON o."OrderID" = d."OrderID"           
+JOIN "Products" p ON d."ProductID" = p."ProductID"          
+JOIN "Categories" c ON p."CategoryID" = c."CategoryID"          
+GROUP BY c."CategoryID"           
+ORDER BY "total sales" DESC         
 
 -- Query Group 02
 --
 
 -- 01 Customers who ordered at least 2 times between 1996-07-14, and 1996-07-20. Display them.
+SELECT c."ContactName", COUNT(o."CustomerID") AS "order count"            
+FROM "Orders" o           
+JOIN "Customers" c ON o."CustomerID" = c."CustomerID"                 
+WHERE o."OrderDate" BETWEEN '1996-07-14' AND '1996-07-20'
+GROUP BY c."CustomerID"         
+HAVING COUNT(o."CustomerID") > 1; 
